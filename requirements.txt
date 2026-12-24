@@ -1,4 +1,5 @@
 fastapi==0.168.4
 fastembed==0.10.0
 numpy==2.5.5
+requests==2.34.2
 uvicorn==0.58.0

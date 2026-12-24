@@ -33,9 +33,16 @@ if __name__ == "__main__":
         by_word, by_meaning = ranked(keywords.scores(q["question"])), ranked(vectors @ vector)
         for name, order in (("keyword", by_word), ("meaning", by_meaning), ("both", both(by_word, by_meaning))):
             places[name].append(rank_needed(q, order, pieces))
+    rewritten = DATA / "questions_open_rewritten.json"
+    for name, phrases in (json.loads(rewritten.read_text(encoding="utf-8")) if rewritten.exists() else {}).items():
+        places[name] = []
+        for q in questions:
+            texts = [q["question"], *phrases[str(q["id"])]]
+            orders = [ranked(vectors @ v) for v in model.embed(texts)]
+            places[name].append(rank_needed(q, both(*orders), pieces))
     print(f"{len(questions)} open questions the Act answers. All needed articles in the first N pieces:")
     for name, ranks in places.items():
-        print(f"{name:8}", "  ".join(f"top {n}: {sum(r <= n for r in ranks)}" for n in CUTS))
-    print("\nid  keyword  meaning  both  needed")
+        print(f"{name:21}", "  ".join(f"top {n}: {sum(r <= n for r in ranks)}" for n in CUTS))
+    print("\nid", *places, "needed", sep="\t")
     for i, q in enumerate(questions):
         print(q["id"], *(places[n][i] for n in places), ", ".join(q["must_find"]), sep="\t")
