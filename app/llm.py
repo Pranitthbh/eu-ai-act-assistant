@@ -35,9 +35,11 @@ LABELS = {
 
 def ask(model, system, user, schema):
     """One answer from the model, as JSON that follows the schema."""
+    # Without a key Groq answers 401, which the app shows as a clear message.
+    key = os.environ.get("GROQ_API_KEY", "").strip()
     response = requests.post(
         URL,
-        headers={"Authorization": f"Bearer {os.environ['GROQ_API_KEY']}"},
+        headers={"Authorization": f"Bearer {key}"},
         json={
             "model": model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
