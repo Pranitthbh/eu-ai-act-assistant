@@ -4,21 +4,64 @@ A student project that answers questions about the EU AI Act and shows the exact
 
 **Student project. Not legal advice.**
 
-Work in progress. The final test results will be added here.
+**Try it: [eu-ai-act-assistant.onrender.com](https://eu-ai-act-assistant.onrender.com)** (the free server sleeps, so the first visit can take about a minute)
+
+![The live app answering a question about chatbots, with the text of Article 50 below the answer](docs/answer.png)
+
+When the Act doesn't cover the question, the app says so:
+
+![The live app saying it can't find an answer about copyright in the Act](docs/not-found.png)
+
+Both pictures are real answers from the live app on 24 December 2026.
 
 ## How it works
 
-1. A small AI model reads the list of article titles and picks up to 4 likely articles.
-2. A search compares the meaning of the question with 753 pieces of the law and gives 20 pieces to a larger AI model.
-3. The larger model may use only those pieces. It writes a short answer and says which pieces it used.
-4. The code turns those pieces into article numbers. An answer without a real piece of the law is not shown.
+```mermaid
+flowchart TD
+    Q[Question in everyday words] --> C[Small AI model picks up to 4 likely articles]
+    C --> S[Search picks 20 of the 753 pieces of the law]
+    S --> A[Larger AI model answers from those 20 pieces only]
+    A --> K{Does it name a real piece of the law?}
+    K -- Yes --> R[Answer with its articles]
+    K -- No --> N["I can't find this in the Act."]
+```
 
-Both models run on Groq's free plan: `openai/gpt-oss-20b` and `openai/gpt-oss-120b`.
+The code, not the AI, turns the used pieces into article numbers. So the app can't show an article that doesn't exist, but the AI can still misread the law.
+
+- **Search:** compares meaning with [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5), for each piece and for each single line in it.
+- **AI models:** `openai/gpt-oss-20b` picks the articles and `openai/gpt-oss-120b` writes the answer, both on Groq's free plan.
+- **App:** FastAPI and one HTML page, in Docker on Render's free plan. It uses about 300 MB of memory.
+
+## Results so far
+
+There are 50 test questions in everyday words. They were written with an AI assistant, and I checked each one against the law. 15 of them are sealed in a hidden file and will be used once, at the end. The numbers below are from the other 35.
+
+![Bar chart. Right paragraphs found out of 28: keyword 9, meaning 21, both 21, meaning with single lines 22, with chosen articles 25](docs/search-comparison.svg)
+
+First full run of the answers, 24 December 2026, before the last search improvements:
+
+| | Count |
+|---|---|
+| Right answer | 20 of 28 |
+| Partly right | 4 of 28 |
+| Wrong answer | 1 of 28 |
+| Said "can't find", but the Act has the answer | 3 of 28 |
+| Named every needed article | 21 of 28 |
+| Correctly said "can't find" | 7 of 7 |
+
+An AI assistant marked this run against the answers I had approved. I will mark the 15 hidden ones myself. Details are in [`results/`](results).
+
+## Known problems
+
+- **It can be wrong.** Asked if a boss may use software that reads stress in faces at work, it missed the ban in Article 5 and gave a wrong answer. This is being fixed.
+- Questions that need two articles, or a list in an annex, are the hardest.
+- It knows only the articles and annexes of the Act. It doesn't know the recitals, guidelines, court cases or national laws.
+- The search was tuned on the 35 open questions, so those numbers may be too good. The hidden test is the fair one.
 
 ## Limits on use
 
 - Each visitor can ask 10 questions a day. This count is in memory, so it starts again if the server restarts.
-- The app's Groq project should have its own daily limit. Groq keeps that count, so a restart can't reset it.
+- The app's Groq project has its own limit of 30 requests a day for each model. Groq keeps that count, not the app.
 
 ## Run it
 
@@ -44,6 +87,6 @@ python -m pytest
 - Changes made here: `scripts/split_act.py` cuts the text into articles and annexes and leaves out chapter headings, change markers, footnotes and the closing formula. `scripts/build_index.py` cuts it into smaller pieces.
 - The consolidated text is for information only and has no legal effect. It does not include the recitals.
 
-## The embedding model
+## Licences
 
-[bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) (MIT licence), run with ONNX through [fastembed](https://github.com/qdrant/fastembed).
+The embedding model has the MIT licence. It runs with ONNX through [fastembed](https://github.com/qdrant/fastembed).

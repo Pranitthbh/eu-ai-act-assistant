@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t">
+<title id="t">Questions with the right paragraphs found, out of 28: Keyword 9, Meaning 21, Keyword + meaning 21, Meaning + single lines 22, Meaning + single lines + chosen articles 25</title>
+<rect width="800" height="330" fill="#ffffff"/>
+<text x="24" y="34" font-size="18" font-weight="600" fill="#191919">Picking likely articles first finds the most answers</text>
+<text x="24" y="58" font-size="14" fill="#666666">Questions where every needed paragraph was in the 20 pieces given to the AI, out of 28</text>
+<text x="318" y="104" font-size="14" text-anchor="end" fill="#191919">Keyword</text>
+<path d="M330 88H454.6a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H330z" fill="#257de0"/>
+<text x="466.6" y="104" font-size="14" font-weight="600" fill="#191919">9</text>
+<text x="318" y="146" font-size="14" text-anchor="end" fill="#191919">Meaning</text>
+<path d="M330 130H626.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H330z" fill="#257de0"/>
+<text x="638.0" y="146" font-size="14" font-weight="600" fill="#191919">21</text>
+<text x="318" y="188" font-size="14" text-anchor="end" fill="#191919">Keyword + meaning</text>
+<path d="M330 172H626.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H330z" fill="#257de0"/>
+<text x="638.0" y="188" font-size="14" font-weight="600" fill="#191919">21</text>
+<text x="318" y="230" font-size="14" text-anchor="end" fill="#191919">Meaning + single lines</text>
+<path d="M330 214H640.3a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H330z" fill="#257de0"/>
+<text x="652.3" y="230" font-size="14" font-weight="600" fill="#191919">22</text>
+<text x="318" y="272" font-size="14" text-anchor="end" fill="#191919">Meaning + single lines + chosen articles</text>
+<path d="M330 256H683.1a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H330z" fill="#257de0"/>
+<text x="695.1" y="272" font-size="14" font-weight="600" fill="#191919">25</text>
+<path d="M330 80V292" stroke="#cccccc"/>
+<text x="24" y="316" font-size="12" fill="#666666">Open test questions, 24 December 2026. The search was tuned on these questions, so a hidden test follows.</text></svg>

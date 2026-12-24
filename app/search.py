@@ -79,7 +79,11 @@ def by_meaning(question, vectors, line_vectors, owners):
     return both(ranked(whole), ranked(best))
 
 
+SHARES = (6, 4, 3, 2)  # pieces from the most likely article, the second, and so on
+
+
 def gather(order, labels, chosen=(), count=20):
-    """Up to four pieces from each chosen article, then the best pieces from the other articles."""
-    first = pick([i for i in order if labels[i] in chosen], labels, count, per_article=4)
+    """Pieces from the chosen articles, most from the likeliest, then the best pieces from the other articles."""
+    first = [i for label, share in zip(chosen, SHARES) for i in [i for i in order if labels[i] == label][:share]]
+    first = [int(i) for i in first[:count]]
     return first + pick([i for i in order if labels[i] not in chosen], labels, count - len(first))

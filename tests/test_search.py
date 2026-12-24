@@ -24,6 +24,11 @@ def test_gather_puts_chosen_articles_first():
     assert gather([0, 1, 2, 3, 4], labels, ["C"], count=2) == [2, 3]
 
 
+def test_the_likeliest_article_gets_the_most_pieces():
+    labels = ["A"] * 10 + ["B"] * 10
+    assert gather(range(20), labels, ["B", "A"], count=10) == [10, 11, 12, 13, 14, 15, 0, 1, 2, 3]
+
+
 def test_one_matching_line_lifts_its_piece():
     pieces = [{"text": "one short line"}, {"text": "a first long line\na second long line"}, {"text": "last"}]
     assert lines(pieces) == [(1, "a first long line"), (1, "a second long line")]
