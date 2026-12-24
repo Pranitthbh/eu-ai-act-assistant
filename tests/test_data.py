@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -37,3 +38,11 @@ def test_questions_point_to_real_articles():
     for q in questions:
         assert set(q["must_find"] + q["also_ok"]) <= RECORDS.keys(), q["id"]
         assert bool(q["must_find"]) != ("not in the act" in q["tags"]), q["id"]
+
+
+# The hidden file is only fingerprinted here. Its questions are not read until the final test.
+@pytest.mark.skipif(not (DATA / "questions_hidden.json").exists(), reason="test questions are not published yet")
+def test_hidden_questions_have_not_changed():
+    fingerprint = hashlib.sha256((DATA / "questions_hidden.json").read_bytes()).hexdigest()
+    assert fingerprint == (DATA / "hidden_fingerprint.txt").read_text(encoding="utf-8").strip()
+    assert len(json.loads((DATA / "questions_open.json").read_text(encoding="utf-8"))) == 35
