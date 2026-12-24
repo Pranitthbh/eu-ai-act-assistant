@@ -7,7 +7,7 @@ import pytest
 DATA = Path(__file__).resolve().parent.parent / "data"
 ACT = json.loads((DATA / "act.json").read_text(encoding="utf-8"))
 RECORDS = {r["label"]: r for r in ACT["records"]}
-QUESTIONS = DATA / "questions_part1.json"
+QUESTIONS = sorted(DATA.glob("questions_part*.json"))
 
 
 def test_every_article_and_annex_is_there():
@@ -30,10 +30,10 @@ def test_july_2026_changes_are_in_the_text():
 
 
 # The questions stay out of the public repo until the hidden test is finished.
-@pytest.mark.skipif(not QUESTIONS.exists(), reason="test questions are not published yet")
+@pytest.mark.skipif(not QUESTIONS, reason="test questions are not published yet")
 def test_questions_point_to_real_articles():
-    questions = json.loads(QUESTIONS.read_text(encoding="utf-8"))
-    assert [q["id"] for q in questions] == list(range(1, 26))
+    questions = [q for f in QUESTIONS for q in json.loads(f.read_text(encoding="utf-8"))]
+    assert [q["id"] for q in questions] == list(range(1, 51))
     for q in questions:
         assert set(q["must_find"] + q["also_ok"]) <= RECORDS.keys(), q["id"]
         assert bool(q["must_find"]) != ("not in the act" in q["tags"]), q["id"]
