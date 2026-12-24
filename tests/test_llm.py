@@ -6,13 +6,13 @@ class Reply:
         pass
 
     def json(self):
-        return {"choices": [{"message": {"content": '{"phrases": ["a", "b", "c", "d"]}'}}]}
+        return {"choices": [{"message": {"content": '{"labels": ["Article 2", "Article 999", "Article 2", "Annex I"]}'}}]}
 
 
-def test_rewrite_sends_the_question_and_keeps_three_phrases(monkeypatch):
+def test_choose_keeps_only_real_articles(monkeypatch):
     sent = {}
     monkeypatch.setenv("GROQ_API_KEY", "test")
     monkeypatch.setattr(llm.requests, "post", lambda url, **kwargs: sent.update(kwargs) or Reply())
-    assert llm.rewrite("Is my shop covered?", ["Article 2: Scope"]) == ["a", "b", "c"]
+    assert llm.choose("Is my shop covered?", {"Article 2": "Scope", "Annex I": "Laws"}) == ["Article 2", "Annex I"]
     assert sent["json"]["messages"][1]["content"] == "Is my shop covered?"
     assert "Article 2: Scope" in sent["json"]["messages"][0]["content"]

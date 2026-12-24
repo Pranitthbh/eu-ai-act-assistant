@@ -1,6 +1,6 @@
 import numpy as np
 
-from app.search import Keywords, both, pick, ranked
+from app.search import Keywords, both, by_meaning, gather, lines, pick, ranked
 
 
 def test_keywords_prefer_the_rare_word():
@@ -16,3 +16,17 @@ def test_both_rewards_agreement():
 
 def test_pick_takes_at_most_two_pieces_from_one_article():
     assert pick([0, 1, 2, 3, 4], ["A", "A", "A", "B", "C"], count=3) == [0, 1, 3]
+
+
+def test_gather_puts_chosen_articles_first():
+    labels = ["A", "B", "C", "C", "C"]
+    assert gather([0, 1, 2, 3, 4], labels, ["C"], count=4) == [2, 3, 4, 0]
+    assert gather([0, 1, 2, 3, 4], labels, ["C"], count=2) == [2, 3]
+
+
+def test_one_matching_line_lifts_its_piece():
+    pieces = [{"text": "one short line"}, {"text": "a first long line\na second long line"}, {"text": "last"}]
+    assert lines(pieces) == [(1, "a first long line"), (1, "a second long line")]
+    whole = np.array([[0.5, 0], [0.1, 0], [0.4, 0]])
+    order = by_meaning(np.array([1.0, 0]), whole, np.array([[0.0, 0], [0.9, 0]]), [1, 1])
+    assert list(order[:2]) == [0, 1]

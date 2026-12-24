@@ -52,9 +52,34 @@ def pick(order, labels, count=20, per_article=2):
     """The first pieces in the list, with at most two from one article, so long articles don't fill it."""
     chosen, seen = [], {}
     for i in order:
+        if len(chosen) == count:
+            break
         if seen.get(labels[i], 0) < per_article:
             seen[labels[i]] = seen.get(labels[i], 0) + 1
             chosen.append(int(i))
-            if len(chosen) == count:
-                break
     return chosen
+
+
+def lines(pieces):
+    """Every line of the pieces that have several, with its piece number. A list like Article 5 mixes many topics."""
+    return [
+        (i, line)
+        for i, p in enumerate(pieces)
+        if "\n" in p["text"]
+        for line in p["text"].split("\n")
+        if len(line.split()) >= 4
+    ]
+
+
+def by_meaning(question, vectors, line_vectors, owners):
+    """Join two rankings: the whole piece against the question, and the piece's best single line."""
+    whole = vectors @ question
+    best = whole.copy()
+    np.maximum.at(best, owners, line_vectors @ question)
+    return both(ranked(whole), ranked(best))
+
+
+def gather(order, labels, chosen=(), count=20):
+    """Up to four pieces from each chosen article, then the best pieces from the other articles."""
+    first = pick([i for i in order if labels[i] in chosen], labels, count, per_article=4)
+    return first + pick([i for i in order if labels[i] not in chosen], labels, count - len(first))

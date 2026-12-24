@@ -1,34 +1,6 @@
-28 open questions the Act answers. All needed articles in the first N pieces:
-keyword               top 1: 6  top 3: 8  top 5: 10  top 10: 13   20 pieces, at most 2 per article: 16
-meaning               top 1: 10  top 3: 14  top 5: 17  top 10: 21   20 pieces, at most 2 per article: 25
-both                  top 1: 10  top 3: 15  top 5: 17  top 10: 20   20 pieces, at most 2 per article: 24
-
-id	keyword	meaning	both	needed
-1	129	1	15	Article 50
-2	11	20	3	Article 5
-6	1	1	1	Article 99
-8	5	3	2	Article 5
-10	14	1	1	Article 73
-12	3	2	1	Article 2
-13	7	24	28	Article 2
-14	1	9	3	Article 5
-15	46	17	19	Article 25, Article 16
-17	90	1	8	Article 50
-18	1	1	1	Article 111
-19	176	18	37	Article 57, Article 62
-20	20	1	2	Article 11
-27	1	4	1	Article 5
-28	52	3	27	Article 22
-29	1	1	1	Article 26
-31	2	6	2	Annex III
-33	1	1	1	Article 2
-34	92	1	6	Article 4a
-35	433	318	213	Article 113, Annex I
-36	29	6	4	Article 75
-37	4	1	1	Article 6
-38	410	508	557	Article 60a, Annex I
-39	24	7	10	Article 60, Article 61
-41	27	5	5	Article 14
-42	6	2	1	Article 18
-43	6	4	1	Article 20
-45	99	177	139	Article 85
+28 open questions the Act answers. Exact paragraphs found in the 20 pieces:
+keyword                                   9 of 28   missed: 1, 2, 6, 8, 12, 13, 15, 17, 19, 28, 29, 34, 35, 36, 37, 38, 39, 41, 45
+meaning                                   21 of 28   missed: 2, 12, 14, 35, 38, 39, 45
+keyword + meaning                         21 of 28   missed: 12, 13, 19, 35, 37, 38, 45
+meaning + single lines                    22 of 28   missed: 2, 12, 35, 38, 39, 45
+meaning + single lines + chosen articles  25 of 28   missed: 2, 35, 38

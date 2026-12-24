@@ -1,5 +1,5 @@
-Run on 24 December 2026 with openai/gpt-oss-20b on Groq (scripts/rewrite_open.py, then scripts/compare_searches.py).
-28 open questions the Act answers. All needed articles in the first N pieces:
+An idea that was tried and dropped: rewriting questions in legal words with openai/gpt-oss-20b, 24 December 2026 (code in commit 182bcf0).
+28 open questions the Act answers. The right article, not the exact paragraph, is in the first N pieces:
 meaning               top 1: 10  top 3: 14  top 5: 17  top 10: 21
 rewritten             top 1: 6  top 3: 13  top 5: 16  top 10: 18
 rewritten with titles top 1: 10  top 3: 13  top 5: 16  top 10: 23

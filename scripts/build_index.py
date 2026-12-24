@@ -1,13 +1,19 @@
 """Cut the Act into small pieces and turn each piece into numbers (an embedding).
 
 Run on your own computer, not on the server: python scripts/build_index.py
-Reads data/act.json, writes data/pieces.json and data/embeddings.npy.
+Reads data/act.json, writes data/pieces.json, data/embeddings.npy and data/line_embeddings.npy.
 """
 import json
+import os
 import re
+import sys
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / "data"
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from app.search import lines  # noqa: E402
+
+DATA = ROOT / "data"
 MODEL = "BAAI/bge-small-en-v1.5"
 # shortcut: words, not model tokens. The model reads 512 tokens; the test checks a safe limit.
 MAX_WORDS = 220
@@ -43,7 +49,11 @@ if __name__ == "__main__":
 
     records = json.loads((DATA / "act.json").read_text(encoding="utf-8"))["records"]
     pieces = [p for r in records for p in cut(r)]
-    vectors = np.array(list(TextEmbedding(MODEL).embed([embedding_text(p) for p in pieces])), dtype="float32")
+    model = TextEmbedding(MODEL, cache_dir=os.getenv("MODEL_DIR"))
+    vectors = np.array(list(model.embed([embedding_text(p) for p in pieces])), dtype="float32")
+    line_vectors = np.array(list(model.embed([line for _, line in lines(pieces)])), dtype="float32")
     (DATA / "pieces.json").write_text(json.dumps(pieces, ensure_ascii=False, indent=1), encoding="utf-8")
     np.save(DATA / "embeddings.npy", vectors)
+    np.save(DATA / "line_embeddings.npy", line_vectors)
+    print(f"{len(line_vectors)} single lines saved")
     print(f"{len(pieces)} pieces saved, {vectors.shape[1]} numbers each")

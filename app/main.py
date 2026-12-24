@@ -10,12 +10,14 @@ import numpy as np
 from fastapi import FastAPI, Query
 from fastembed import TextEmbedding
 
-from app.search import pick, ranked
+from app.search import by_meaning, gather, lines
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 PIECES = json.loads((DATA / "pieces.json").read_text(encoding="utf-8"))
 LABELS = [p["label"] for p in PIECES]
 VECTORS = np.load(DATA / "embeddings.npy")
+LINE_VECTORS = np.load(DATA / "line_embeddings.npy")
+OWNERS = [i for i, _ in lines(PIECES)]
 MODEL = TextEmbedding("BAAI/bge-small-en-v1.5", cache_dir=os.getenv("MODEL_DIR"), threads=1)
 
 app = FastAPI(title="EU AI Act search test")
@@ -26,11 +28,10 @@ def peak_memory_mb():
     return round(peak / (1024 * 1024 if sys.platform == "darwin" else 1024))
 
 
-def find(question):
-    """The 20 pieces of the Act closest in meaning to the question, best first."""
-    # The vectors have length 1, so the dot product is the cosine similarity.
-    scores = VECTORS @ next(iter(MODEL.embed([question])))
-    return [PIECES[i] for i in pick(ranked(scores), LABELS)]
+def find(question, chosen=()):
+    """20 pieces of the Act for this question. Articles chosen from the list of titles come first."""
+    order = by_meaning(next(iter(MODEL.embed([question]))), VECTORS, LINE_VECTORS, OWNERS)
+    return [PIECES[i] for i in gather(order, LABELS, chosen)]
 
 
 @app.get("/")
