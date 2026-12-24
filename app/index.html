@@ -5,65 +5,120 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EU AI Act assistant</title>
 <meta name="description" content="Ask a question about the EU AI Act and see the exact article for each answer. Student project.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23174ea6'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='serif'>§</text></svg>">
+<meta name="theme-color" content="#0e3d31" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c2b23" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230e3d31'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='serif'>§</text></svg>">
 <style>
-:root { color-scheme: light dark; --bg: #f7f8fa; --card: #fff; --text: #1b2130; --soft: #566074; --line: #d5dae3; --blue: #174ea6; --on-blue: #fff; --note: #fff4d6; --note-text: #573f00; }
-@media (prefers-color-scheme: dark) { :root { --bg: #12151c; --card: #1b202a; --text: #e8ebf1; --soft: #a5aec0; --line: #353d4c; --blue: #8ab4f8; --on-blue: #10151f; --note: #3a3115; --note-text: #ffe6a3; } }
+:root { color-scheme: light dark; --bg: #fff; --text: #14201c; --soft: #51605a; --line: #d3dcd8; --green: #0c5c45; --band: #0e3d31; --on-band: #fff; --band-soft: #c9dcd5; --field: #fff; --field-edge: #fff; --ask: #f3c74f; --on-ask: #1d1a0c; --law: #edf2f0; --problem: #fbeae7; --problem-text: #7a1f12; }
+@media (prefers-color-scheme: dark) { :root { --bg: #121614; --text: #e6ece9; --soft: #a3b1ab; --line: #333d39; --green: #7fd0b3; --band: #0c2b23; --field: #161c19; --field-edge: #7a8a83; --law: #1b2320; --problem: #3a1d18; --problem-text: #ffc9bf; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.55 system-ui, sans-serif; }
-main { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
-h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .4rem; }
-h2 { font-size: 1.05rem; margin: 1.5rem 0 .5rem; }
-p { margin: 0 0 1rem; }
-a { color: var(--blue); }
-.soft, footer { color: var(--soft); font-size: .95rem; }
-.note { background: var(--note); color: var(--note-text); padding: .6rem .9rem; border-radius: .5rem; font-weight: 600; }
-label { display: block; font-weight: 600; margin-bottom: .4rem; }
-textarea { width: 100%; min-height: 5.5rem; padding: .75rem; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--soft); border-radius: .5rem; resize: vertical; }
-button { font: inherit; cursor: pointer; border-radius: .5rem; }
-#send { margin: .6rem 0 1.4rem; padding: .6rem 1.4rem; font-weight: 600; border: 0; background: var(--blue); color: var(--on-blue); }
-#send:disabled { opacity: .6; cursor: wait; }
-.examples button { display: block; width: 100%; text-align: left; margin: 0 0 .5rem; padding: .55rem .8rem; color: inherit; background: var(--card); border: 1px solid var(--line); }
-.examples button:hover { border-color: var(--blue); }
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-#result:not(:empty) { background: var(--card); border: 1px solid var(--line); border-radius: .6rem; padding: 1.1rem 1.2rem; margin-bottom: 1.8rem; }
-#result .answer { font-size: 1.15rem; margin: 0; }
-details { border-top: 1px solid var(--line); padding: .6rem 0; }
-summary { cursor: pointer; font-weight: 600; }
-details p { white-space: pre-line; overflow-wrap: anywhere; margin: .6rem 0 0; }
-footer { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+a { color: var(--green); }
+a:hover { text-decoration-thickness: 2px; }
+button, textarea { font: inherit; }
+button { cursor: pointer; border-radius: .25rem; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:active { opacity: .8; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.wrap { max-width: 75rem; margin: 0 auto; padding-inline: 2.5rem; }
+.soft { color: var(--soft); font-size: .95rem; }
+
+header { background: var(--band); color: var(--on-band); padding-block: 1.75rem; }
+header :focus-visible { outline-color: var(--on-band); }
+.title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .1rem 1.5rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+.note { font-weight: 600; }
+.intro { margin-top: .35rem; }
+label { display: block; font-weight: 600; margin: 1.4rem 0 .5rem; }
+.ask { display: grid; grid-template-columns: 1fr auto; gap: .75rem; }
+textarea { display: block; width: 100%; min-height: 5rem; padding: .75rem .9rem; field-sizing: content; color: var(--text); background: var(--field); border: 1px solid var(--field-edge); border-radius: .25rem; resize: vertical; }
+#send { min-width: 6rem; min-height: 2.9rem; font-weight: 600; border: 0; background: var(--ask); color: var(--on-ask); }
+#send:hover { filter: brightness(1.08); }
+#send[aria-disabled="true"] { opacity: .65; cursor: wait; }
+#privacy { color: var(--band-soft); margin-top: .65rem; }
+
+#result { display: grid; grid-template-columns: 5fr 6fr; }
+#result > :not(:empty) { padding-block: 2.25rem; }
+#answer { padding-right: 2.5rem; align-self: start; min-width: 0; }
+#answer h2, #law h2 { font-size: 1.0625rem; }
+.answer { font-size: 1.35rem; line-height: 1.45; margin: .5rem 0 1rem; white-space: pre-line; overflow-wrap: anywhere; }
+.used { margin-top: 1rem; }
+.used a { display: inline-block; padding: .3rem 0; margin-right: 1rem; font-weight: 600; }
+.problem { padding: .9rem 1.1rem; margin-top: .6rem; border-radius: .25rem; background: var(--problem); color: var(--problem-text); }
+.bar { height: 4px; border-radius: 2px; overflow: hidden; background: var(--line); }
+.bar::after { content: ""; display: block; width: 30%; height: 100%; border-radius: 2px; background: var(--green); animation: reading 1.6s linear infinite; }
+@keyframes reading { from { transform: translateX(-100%); } to { transform: translateX(334%); } }
+@media (prefers-reduced-motion: reduce) { .bar::after { width: 100%; animation: none; } }
+/* The law's background runs to the right edge of the window. */
+#law:not(:empty) { padding-inline: 2.5rem; min-width: 0; background: var(--law); box-shadow: 0 0 0 100vmax var(--law); clip-path: inset(0 -100vmax 0 0); }
+#law h3 { font-size: 1.05rem; line-height: 1.4; margin: 1rem 0 .75rem; scroll-margin-top: 1rem; }
+#law h3 ~ h3 { margin-top: 2.25rem; }
+#law h3 b { display: block; font-size: 1.5rem; line-height: 1.25; }
+#law p { white-space: pre-line; overflow-wrap: anywhere; margin-bottom: .9rem; }
+@media (min-width: 48.01rem) and (min-height: 44rem) { #answer { position: sticky; top: 0; } }
+
+.examples { padding-block: 2rem; }
+.examples h2 { font-size: 1.0625rem; margin-bottom: .4rem; }
+.examples button { display: block; width: 100%; max-width: 44rem; min-height: 2.75rem; padding: .6rem 0; text-align: left; color: var(--green); background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+.examples button:last-child { border: 0; }
+.examples button:hover { text-decoration: underline; text-underline-offset: .2em; }
+footer p { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+footer p + p { border: 0; padding: .75rem 0 2.5rem; }
+
+@media (max-width: 48rem) {
+  .wrap { padding-inline: 1.15rem; }
+  header { padding-block: 1.25rem; }
+  .ask, #result { display: block; }
+  #send { width: 100%; margin-top: .75rem; }
+  #result > :not(:empty) { padding-block: 1.6rem; }
+  #answer { padding-right: 0; }
+  #law:not(:empty) { margin-inline: -1.15rem; padding-inline: 1.15rem; box-shadow: none; clip-path: none; }
+  .answer { font-size: 1.25rem; }
+}
 </style>
 </head>
 <body>
 <main>
+<header>
+<div class="wrap">
+<div class="title">
 <h1>EU AI Act assistant</h1>
-<p>Ask a question in your own words. The answer comes only from the text of the Act, with the articles it used.</p>
 <p class="note">Student project. Not legal advice.</p>
-
+</div>
+<p class="intro">Ask a question in your own words. The answer comes only from the text of the Act, with the articles it used.</p>
 <form id="form">
-<label for="question">Your question</label>
-<textarea id="question" required minlength="3" maxlength="300" aria-describedby="privacy"></textarea>
-<p class="soft" id="privacy">Please don't type personal details. Your question is sent to Groq, the company that runs the AI model.</p>
+<label for="question">Your question (up to 300 characters)</label>
+<div class="ask">
+<textarea id="question" name="question" autocomplete="off" required minlength="3" maxlength="300" rows="2" aria-describedby="privacy"></textarea>
 <button id="send">Ask</button>
+</div>
+<p class="soft" id="privacy">Please don't type personal details. Your question is sent to Groq, the company that runs the AI model.</p>
 </form>
+</div>
+</header>
 
-<div id="result" role="status"></div>
+<div id="result" class="wrap">
+<div id="answer" role="status"></div>
+<div id="law"></div>
+</div>
 
-<section class="examples" aria-labelledby="examples">
+<section class="examples wrap" aria-labelledby="examples">
 <h2 id="examples">Or try one of these</h2>
 <button type="button">Do I have to tell customers that they are talking to a chatbot?</button>
 <button type="button">Do we have to tell staff before we use AI to rate their work?</button>
 <button type="button">If I make a picture with AI, do I own the copyright?</button>
 </section>
+</main>
 
-<footer>
+<footer class="wrap soft">
 <p>Law text: <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng">Regulation (EU) 2024/1689, version of <time datetime="2026-07-27">27 July 2026</time></a>, from EUR-Lex. © European Union, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. It is cut into pieces here. This version is for information only and has no legal effect.</p>
 <p>The AI can make mistakes, so check the article before you rely on an answer. <a href="https://github.com/Pranitthbh/eu-ai-act-assistant">See the code and test results</a>.</p>
 </footer>
-</main>
 <script>
-const form = document.getElementById("form"), box = document.getElementById("question");
-const send = document.getElementById("send"), result = document.getElementById("result");
+const form = document.getElementById("form"), box = document.getElementById("question"), send = document.getElementById("send");
+const answer = document.getElementById("answer"), law = document.getElementById("law");
+let busy = false;
 
 // textContent only: the answer comes from an AI model, so it must never be read as HTML.
 function add(parent, tag, text, className = "") {
@@ -74,17 +129,54 @@ function add(parent, tag, text, className = "") {
   return element;
 }
 
-function show(text) {
-  result.replaceChildren();
-  add(result, "p", text, "answer");
+function show(heading, text, className = "answer") {
+  answer.replaceChildren();
+  law.replaceChildren();
+  add(answer, "h2", heading);
+  add(answer, "p", text, className);
+}
+
+function showLoading(text) {
+  show("Looking for an answer", text);
+  add(answer, "div", "", "bar");
+}
+
+function showAnswer(reply) {
+  show("Answer", reply.answer);
+  if (!reply.found) {
+    add(answer, "p", "This does not mean that something is allowed or banned. Try other words, or ask about one thing at a time.");
+    return;
+  }
+  add(answer, "p", "The AI can make mistakes, so check the article before you rely on an answer.", "soft");
+  add(law, "h2", "Where the Act says this");
+  const articles = {};
+  for (const source of reply.sources) (articles[source.label] ??= []).push(source);
+  const labels = Object.keys(articles);
+  // With one article there is nothing to jump between.
+  const used = labels.length > 1 && add(answer, "p", "Articles used: ", "used");
+  labels.forEach((label, i) => {
+    const heading = add(law, "h3", "");
+    heading.id = `source-${i + 1}`;
+    add(heading, "b", label);
+    add(heading, "span", articles[label][0].title);
+    for (const source of articles[label]) add(law, "p", source.text);
+    if (used) add(used, "a", label).href = `#${heading.id}`;
+  });
+}
+
+function setBusy(now) {
+  busy = now;
+  // Not "disabled", because that would take the keyboard focus off the button.
+  send.setAttribute("aria-disabled", now);
 }
 
 form.addEventListener("submit", async event => {
   event.preventDefault();
-  if (send.disabled) return;
-  send.disabled = true;
-  show("Reading the Act…");
-  const slow = setTimeout(() => show("Still working. This can take up to a minute when several people ask."), 8000);
+  if (busy) return;
+  setBusy(true);
+  showLoading("Reading the Act…");
+  answer.scrollIntoView({ block: "nearest" });
+  const slow = setTimeout(() => showLoading("Still working. This can take up to a minute when several people ask."), 8000);
   try {
     const response = await fetch("/ask", {
       method: "POST",
@@ -92,26 +184,14 @@ form.addEventListener("submit", async event => {
       body: JSON.stringify({ question: box.value }),
     });
     const reply = await response.json();
-    clearTimeout(slow);
-    if (!response.ok) {
-      show(typeof reply.detail === "string" ? reply.detail : "Please write a question of 3 to 300 characters.");
-      return;
-    }
-    show(reply.answer);
-    if (reply.sources.length) add(result, "h2", "Where the Act says this");
-    const articles = {};
-    for (const source of reply.sources) {
-      if (!articles[source.label]) {
-        articles[source.label] = add(result, "details", "");
-        add(articles[source.label], "summary", `${source.label}: ${source.title}`);
-      }
-      add(articles[source.label], "p", source.text);
-    }
+    if (response.ok) showAnswer(reply);
+    else show("No answer", typeof reply.detail === "string" ? reply.detail : "Please write a question of 3 to 300 characters.", "problem");
+    if (response.status === 422) box.focus();
   } catch {
-    clearTimeout(slow);
-    show("Something went wrong. Please try again.");
+    show("No answer", "Something went wrong. Your question is still in the box, so please try again.", "problem");
   } finally {
-    send.disabled = false;
+    clearTimeout(slow);
+    setBusy(false);
   }
 });
 
@@ -124,6 +204,7 @@ box.addEventListener("keydown", event => {
 
 for (const button of document.querySelectorAll(".examples button")) {
   button.addEventListener("click", () => {
+    if (busy) return;
     box.value = button.textContent;
     form.requestSubmit();
   });
