@@ -53,7 +53,7 @@ An AI assistant marked this run against the answers I had approved. I will mark 
 
 ## Known problems
 
-- **It can be wrong.** Asked if a boss may use software that reads stress in faces at work, it missed the ban in Article 5 and gave a wrong answer. This is being fixed.
+- **It can be wrong.** Asked if a boss may use software that reads stress in faces at work, it once missed the ban in Article 5 and said yes. That question is fixed: the likeliest article now gets more space, and the AI is told not to say "allowed" just because it sees no ban. Other questions can still go wrong.
 - Questions that need two articles, or a list in an annex, are the hardest.
 - It knows only the articles and annexes of the Act. It doesn't know the recitals, guidelines, court cases or national laws.
 - The search was tuned on the 35 open questions, so those numbers may be too good. The hidden test is the fair one.
