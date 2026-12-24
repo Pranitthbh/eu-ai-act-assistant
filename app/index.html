@@ -84,6 +84,7 @@ form.addEventListener("submit", async event => {
   if (send.disabled) return;
   send.disabled = true;
   show("Reading the Act…");
+  const slow = setTimeout(() => show("Still working. This can take up to a minute when several people ask."), 8000);
   try {
     const response = await fetch("/ask", {
       method: "POST",
@@ -91,6 +92,7 @@ form.addEventListener("submit", async event => {
       body: JSON.stringify({ question: box.value }),
     });
     const reply = await response.json();
+    clearTimeout(slow);
     if (!response.ok) {
       show(typeof reply.detail === "string" ? reply.detail : "Please write a question of 3 to 300 characters.");
       return;
@@ -106,6 +108,7 @@ form.addEventListener("submit", async event => {
       add(articles[source.label], "p", source.text);
     }
   } catch {
+    clearTimeout(slow);
     show("Something went wrong. Please try again.");
   } finally {
     send.disabled = false;

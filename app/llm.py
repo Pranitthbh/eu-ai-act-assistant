@@ -1,10 +1,12 @@
 """Calls to the AI model on Groq. The key comes from the GROQ_API_KEY environment variable."""
 import json
 import os
+import time
 
 import requests
 
 URL = "https://api.groq.com/openai/v1/chat/completions"
+LONGEST_WAIT = 45  # seconds
 CHOOSE_MODEL = "openai/gpt-oss-20b"
 
 CHOOSE = """People ask questions about the EU AI Act in everyday words.
@@ -37,8 +39,7 @@ def ask(model, system, user, schema):
     """One answer from the model, as JSON that follows the schema."""
     # Without a key Groq answers 401, which the app shows as a clear message.
     key = os.environ.get("GROQ_API_KEY", "").strip()
-    response = requests.post(
-        URL,
+    request = dict(
         headers={"Authorization": f"Bearer {key}"},
         json={
             "model": model,
@@ -53,6 +54,12 @@ def ask(model, system, user, schema):
         },
         timeout=30,
     )
+    response = requests.post(URL, **request)
+    # Two quick questions pass the free limit for one minute. Groq says how long to wait, so wait once.
+    wait = float(response.headers.get("retry-after", "inf"))
+    if response.status_code == 429 and wait <= LONGEST_WAIT:
+        time.sleep(wait)
+        response = requests.post(URL, **request)
     response.raise_for_status()
     return json.loads(response.json()["choices"][0]["message"]["content"])
 
