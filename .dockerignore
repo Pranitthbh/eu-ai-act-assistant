@@ -1,0 +1,7 @@
+.git
+.venv
+.env
+**/__pycache__
+tests
+data/act.html
+data/questions*
