@@ -6,7 +6,7 @@ A student project that answers questions about the EU AI Act and shows the exact
 
 **Try it: [eu-ai-act-assistant.onrender.com](https://eu-ai-act-assistant.onrender.com)** (the free server sleeps, so the first visit can take about a minute)
 
-![The live app answering a question about chatbots, with the text of Article 50 below the answer](docs/answer.png)
+![The live app answering a question about chatbots, with the text of Article 50 next to the answer](docs/answer.png)
 
 When the Act doesn't cover the question, the app says so:
 
