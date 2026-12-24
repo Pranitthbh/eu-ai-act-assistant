@@ -1,9 +1,9 @@
 28 open questions the Act answers. All needed articles in the first N pieces:
-keyword  top 1: 6  top 3: 8  top 5: 10  top 10: 13
-meaning  top 1: 10  top 3: 14  top 5: 17  top 10: 21
-both     top 1: 10  top 3: 15  top 5: 17  top 10: 20
+keyword               top 1: 6  top 3: 8  top 5: 10  top 10: 13   20 pieces, at most 2 per article: 16
+meaning               top 1: 10  top 3: 14  top 5: 17  top 10: 21   20 pieces, at most 2 per article: 25
+both                  top 1: 10  top 3: 15  top 5: 17  top 10: 20   20 pieces, at most 2 per article: 24
 
-id  keyword  meaning  both  needed
+id	keyword	meaning	both	needed
 1	129	1	15	Article 50
 2	11	20	3	Article 5
 6	1	1	1	Article 99

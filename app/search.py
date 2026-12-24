@@ -46,3 +46,15 @@ def both(*rankings):
     for ranking in rankings:
         total[ranking] += 1 / (RRF + 1 + np.arange(len(ranking)))
     return ranked(total)
+
+
+def pick(order, labels, count=20, per_article=2):
+    """The first pieces in the list, with at most two from one article, so long articles don't fill it."""
+    chosen, seen = [], {}
+    for i in order:
+        if seen.get(labels[i], 0) < per_article:
+            seen[labels[i]] = seen.get(labels[i], 0) + 1
+            chosen.append(int(i))
+            if len(chosen) == count:
+                break
+    return chosen
