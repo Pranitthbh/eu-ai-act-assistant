@@ -14,14 +14,13 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from app.answer import answer  # noqa: E402
 from app.llm import choose  # noqa: E402
-from app.main import PIECES, find  # noqa: E402
+from app.main import TITLES, find  # noqa: E402
 
 OUT = ROOT / "data" / "questions_open_answers.json"
 
 if __name__ == "__main__":
     questions = json.loads((ROOT / "data" / "questions_open.json").read_text(encoding="utf-8"))
     done = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    titles = {p["label"]: p["title"] for p in PIECES}
     again = set(sys.argv[1:])
     for q in questions:
         key = str(q["id"])
@@ -29,7 +28,7 @@ if __name__ == "__main__":
             continue
         for wait in (60, 120, None):
             try:
-                chosen = choose(q["question"], titles)
+                chosen = choose(q["question"], TITLES)
                 reply = answer(q["question"], find(q["question"], chosen))
                 break
             except requests.HTTPError as error:

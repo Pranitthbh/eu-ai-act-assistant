@@ -1,21 +1,35 @@
 # EU AI Act assistant
 
-A student project that will answer questions about the EU AI Act and show the exact article for each answer.
+A student project that answers questions about the EU AI Act and shows the exact article for each answer. If the Act doesn't answer a question, it says "I can't find this in the Act."
 
 **Student project. Not legal advice.**
 
-Work in progress. This version is a small memory test: it loads the embedding model and finds the three closest pieces of the law for one question.
+Work in progress. The final test results will be added here.
+
+## How it works
+
+1. A small AI model reads the list of article titles and picks up to 4 likely articles.
+2. A search compares the meaning of the question with 753 pieces of the law and gives 20 pieces to a larger AI model.
+3. The larger model may use only those pieces. It writes a short answer and says which pieces it used.
+4. The code turns those pieces into article numbers. An answer without a real piece of the law is not shown.
+
+Both models run on Groq's free plan: `openai/gpt-oss-20b` and `openai/gpt-oss-120b`.
+
+## Limits on use
+
+- Each visitor can ask 10 questions a day. This count is in memory, so it starts again if the server restarts.
+- The app's Groq project should have its own daily limit. Groq keeps that count, so a restart can't reset it.
 
 ## Run it
 
-With Docker:
+Copy `.env.example` to `.env` and put your Groq key in it. Never upload `.env`.
 
 ```
 docker build -t eu-ai-act-assistant .
-docker run -p 8000:8000 eu-ai-act-assistant
+docker run -p 8000:8000 --env-file .env eu-ai-act-assistant
 ```
 
-Then open `http://localhost:8000/search?q=Do I have to say it is a chatbot?`
+Then open `http://localhost:8000`.
 
 Run the tests (Python 3.12 or newer):
 

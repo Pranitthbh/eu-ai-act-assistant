@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EU AI Act assistant</title>
+<meta name="description" content="Ask a question about the EU AI Act and see the exact article for each answer. Student project.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23174ea6'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='serif'>§</text></svg>">
+<style>
+:root { color-scheme: light dark; --bg: #f7f8fa; --card: #fff; --text: #1b2130; --soft: #566074; --line: #d5dae3; --blue: #174ea6; --on-blue: #fff; --note: #fff4d6; --note-text: #573f00; }
+@media (prefers-color-scheme: dark) { :root { --bg: #12151c; --card: #1b202a; --text: #e8ebf1; --soft: #a5aec0; --line: #353d4c; --blue: #8ab4f8; --on-blue: #10151f; --note: #3a3115; --note-text: #ffe6a3; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.55 system-ui, sans-serif; }
+main { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .4rem; }
+h2 { font-size: 1.05rem; margin: 1.5rem 0 .5rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--blue); }
+.soft, footer { color: var(--soft); font-size: .95rem; }
+.note { background: var(--note); color: var(--note-text); padding: .6rem .9rem; border-radius: .5rem; font-weight: 600; }
+label { display: block; font-weight: 600; margin-bottom: .4rem; }
+textarea { width: 100%; min-height: 5.5rem; padding: .75rem; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--soft); border-radius: .5rem; resize: vertical; }
+button { font: inherit; cursor: pointer; border-radius: .5rem; }
+#send { margin: .6rem 0 1.4rem; padding: .6rem 1.4rem; font-weight: 600; border: 0; background: var(--blue); color: var(--on-blue); }
+#send:disabled { opacity: .6; cursor: wait; }
+.examples button { display: block; width: 100%; text-align: left; margin: 0 0 .5rem; padding: .55rem .8rem; color: inherit; background: var(--card); border: 1px solid var(--line); }
+.examples button:hover { border-color: var(--blue); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+#result:not(:empty) { background: var(--card); border: 1px solid var(--line); border-radius: .6rem; padding: 1.1rem 1.2rem; margin-bottom: 1.8rem; }
+#result .answer { font-size: 1.15rem; margin: 0; }
+details { border-top: 1px solid var(--line); padding: .6rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+details p { white-space: pre-line; overflow-wrap: anywhere; margin: .6rem 0 0; }
+footer { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>EU AI Act assistant</h1>
+<p>Ask a question in your own words. The answer comes only from the text of the Act, with the articles it used.</p>
+<p class="note">Student project. Not legal advice.</p>
+
+<form id="form">
+<label for="question">Your question</label>
+<textarea id="question" required minlength="3" maxlength="300" aria-describedby="privacy"></textarea>
+<p class="soft" id="privacy">Please don't type personal details. Your question is sent to Groq, the company that runs the AI model.</p>
+<button id="send">Ask</button>
+</form>
+
+<div id="result" role="status"></div>
+
+<section class="examples" aria-labelledby="examples">
+<h2 id="examples">Or try one of these</h2>
+<button type="button">Do I have to tell customers that they are talking to a chatbot?</button>
+<button type="button">Do we have to tell staff before we use AI to rate their work?</button>
+<button type="button">If I make a picture with AI, do I own the copyright?</button>
+</section>
+
+<footer>
+<p>Law text: <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng">Regulation (EU) 2024/1689, version of <time datetime="2026-07-27">27 July 2026</time></a>, from EUR-Lex. © European Union, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. It is cut into pieces here. This version is for information only and has no legal effect.</p>
+<p>The AI can make mistakes, so check the article before you rely on an answer. <a href="https://github.com/Pranitthbh/eu-ai-act-assistant">See the code and test results</a>.</p>
+</footer>
+</main>
+<script>
+const form = document.getElementById("form"), box = document.getElementById("question");
+const send = document.getElementById("send"), result = document.getElementById("result");
+
+// textContent only: the answer comes from an AI model, so it must never be read as HTML.
+function add(parent, tag, text, className = "") {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  element.className = className;
+  parent.append(element);
+  return element;
+}
+
+function show(text) {
+  result.replaceChildren();
+  add(result, "p", text, "answer");
+}
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (send.disabled) return;
+  send.disabled = true;
+  show("Reading the Act…");
+  try {
+    const response = await fetch("/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: box.value }),
+    });
+    const reply = await response.json();
+    if (!response.ok) {
+      show(typeof reply.detail === "string" ? reply.detail : "Please write a question of 3 to 300 characters.");
+      return;
+    }
+    show(reply.answer);
+    if (reply.sources.length) add(result, "h2", "Where the Act says this");
+    const articles = {};
+    for (const source of reply.sources) {
+      if (!articles[source.label]) {
+        articles[source.label] = add(result, "details", "");
+        add(articles[source.label], "summary", `${source.label}: ${source.title}`);
+      }
+      add(articles[source.label], "p", source.text);
+    }
+  } catch {
+    show("Something went wrong. Please try again.");
+  } finally {
+    send.disabled = false;
+  }
+});
+
+box.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+    event.preventDefault();
+    form.requestSubmit();
+  }
+});
+
+for (const button of document.querySelectorAll(".examples button")) {
+  button.addEventListener("click", () => {
+    box.value = button.textContent;
+    form.requestSubmit();
+  });
+}
+</script>
+</body>
+</html>
