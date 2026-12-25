@@ -2,7 +2,9 @@
 
 One full run uses most of a day's free Groq tokens. Saves after every call, so it can be started again.
 Give question ids to answer only those again: python scripts/answer_open.py 35 45
+The final test, run once at the end: python scripts/answer_open.py hidden
 """
+import hashlib
 import json
 import sys
 import time
@@ -16,12 +18,15 @@ from app.answer import answer  # noqa: E402
 from app.llm import choose  # noqa: E402
 from app.main import TITLES, find  # noqa: E402
 
-OUT = ROOT / "data" / "questions_open_answers.json"
-
 if __name__ == "__main__":
-    questions = json.loads((ROOT / "data" / "questions_open.json").read_text(encoding="utf-8"))
+    name = "hidden" if sys.argv[1:] == ["hidden"] else "open"
+    OUT = ROOT / "data" / f"questions_{name}_answers.json"
+    raw = (ROOT / "data" / f"questions_{name}.json").read_bytes()
+    if name == "hidden" and hashlib.sha256(raw).hexdigest() != (ROOT / "data" / "hidden_fingerprint.txt").read_text().strip():
+        raise SystemExit("The hidden file has changed since it was sealed.")
+    questions = json.loads(raw)
     done = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    again = set(sys.argv[1:])
+    again = set() if name == "hidden" else set(sys.argv[1:])
     for q in questions:
         key = str(q["id"])
         if key not in again if again else key in done:
