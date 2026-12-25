@@ -38,18 +38,20 @@ There are 50 test questions in everyday words. They were written with an AI assi
 
 ![Bar chart. Right paragraphs found out of 28: keyword 9, meaning 21, both 21, meaning with single lines 22, with chosen articles 25](docs/search-comparison.svg)
 
-First full run of the answers, 24 December 2026, before the last search improvements:
+Answers to the same 35 questions, before and after I improved the search and the instructions for the AI:
 
-| | Count |
-|---|---|
-| Right answer | 20 of 28 |
-| Partly right | 4 of 28 |
-| Wrong answer | 1 of 28 |
-| Said "can't find", but the Act has the answer | 3 of 28 |
-| Named every needed article | 21 of 28 |
-| Correctly said "can't find" | 7 of 7 |
+| | First run, 24 Dec 2026 | Second run, 25 Dec 2026 |
+|---|---|---|
+| Right answer | 20 of 28 | 26 of 28 |
+| Partly right | 4 of 28 | 2 of 28 |
+| Wrong answer | 1 of 28 | 0 of 28 |
+| Said "can't find", but the Act has the answer | 3 of 28 | 0 of 28 |
+| Named every needed article | 21 of 28 | 26 of 28 |
+| Correctly said "can't find" | 7 of 7 | 7 of 7 |
 
-An AI assistant marked this run against the answers I had approved. I will mark the 15 hidden ones myself. Details are in [`results/`](results).
+The second run may look too good: I made the improvements after seeing the mistakes in these same questions. Two answers that were right in the first run were only partly right in the second.
+
+An AI assistant marked both runs against the answers I had approved. I will mark the 15 hidden ones myself. Details are in [`results/`](results).
 
 ## Known problems
 

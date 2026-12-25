@@ -1,0 +1,12 @@
+Second run of the answers, 25 December 2026, on the same 35 open questions. Marked by Claude against the approved answers.
+The app was improved after the first run, using the mistakes seen in these same questions. So these numbers may be too good.
+The Act answers 28 of them:
+  right 26 (1, 2, 6, 8, 10, 12, 13, 14, 15, 17, 18, 19, 20, 27, 28, 29, 31, 33, 34, 35, 36, 39, 41, 42, 43, 45)
+  partly right 2
+    37: said no, but not that it does count as a safety part if its failure would be dangerous
+    38: said yes, but used the rules of Article 60 instead of Article 60a, and missed that the EU country must allow it
+  wrong 0
+  said it can't find the answer, but the Act has it 0
+  named every needed article 26 (not 35: Annex I missing; not 38: Article 60a and Annex I missing)
+The Act does not answer 7 of them: correctly said so 7 of 7.
+37 and 38 were marked right in the first run, so not every answer got better.
