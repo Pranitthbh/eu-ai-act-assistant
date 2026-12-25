@@ -1,0 +1,7 @@
+Does the daily limit survive a restart? Tested on the live app, 25 December 2026.
+The limit of the app's Groq project was set to 3 requests a day for gpt-oss-120b, only for this test.
+1. Before the restart: 2 answers, then every question was refused, also after waiting more than a minute.
+   (One of the 3 requests had probably been used earlier that day.)
+2. The app was restarted on Render.
+3. After the restart: 6 of 6 questions were still refused.
+Result: the limit survives a restart, because Groq keeps the count, not the app.

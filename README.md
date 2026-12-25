@@ -63,7 +63,7 @@ An AI assistant marked both runs against the answers I had approved. I will mark
 ## Limits on use
 
 - Each visitor can ask 10 questions a day. This count is in memory, so it starts again if the server restarts.
-- The app's Groq project has its own limit of 30 requests a day for each model. Groq keeps that count, not the app.
+- The app's Groq project has its own limit of 30 requests a day for each model. Groq keeps that count, not the app. I tested it: after a restart, the app still refused new questions ([details](results/restart_test.txt)).
 
 ## Run it
 
