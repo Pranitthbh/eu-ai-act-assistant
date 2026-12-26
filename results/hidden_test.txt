@@ -1,0 +1,158 @@
+Final hidden test, 26 December 2026. 15 questions, run once.
+The questions were sealed on 24 December, before any search was compared, and the app was not tuned on them.
+Marked by Pranith as correct or wrong. An AI assistant checked the marks. Pranith first marked questions 3 and 4 as
+correct, and changed both to wrong after that check.
+
+Correct answers: 13 of 15
+  the Act has the answer: 10 of 12 (wrong: 3, 4)
+  the Act has no answer, and the app said so: 3 of 3
+Named every needed article: 8 of 12 (not 3, 4, 7, 30; for 7 and 30 it left out Annex III)
+
+3. WRONG
+  Question: We want AI to sort CVs and pick who gets an interview. Does the law see that as risky?
+  App: I can't find this in the Act.
+  Articles shown: none
+  Approved answer: Yes. AI used to choose or filter job applicants is on the high-risk list.
+  Law: Annex III, point 4(a)
+
+4. WRONG
+  Question: When do the strict rules start for software that helps companies hire people?
+  App: The strict EU AI Act rules apply as soon as the hiring-software is placed on the market or put into
+  service in the Union, because it is listed as a high-risk system for recruitment and work-related decisions.
+  From that moment the provider must comply with the high-risk obligations (e.g., registration, documentation,
+  conformity assessment).
+  Articles shown: Article 6, Annex III, Article 2
+  Approved answer: 2 December 2027. Hiring software is on the Annex III high-risk list, and the main high-risk
+  rules for that list start on this date.
+  Law: Article 113, point (c)(i), and Annex III, point 4(a)
+
+5. CORRECT
+  Question: What's the biggest fine a large company can get for doing something with AI that is completely
+  banned?
+  App: The maximum administrative fine a large undertaking can face for breaching a prohibited AI practice is
+  up to 7 % of its total worldwide annual turnover for the preceding financial year, or up to €35 million,
+  whichever amount is higher.
+  Articles shown: Article 99
+  Approved answer: Up to 35 million euro or 7% of its worldwide yearly turnover, whichever is higher.
+  Law: Article 99(3)
+
+7. CORRECT
+  Question: My bank's computer turned down my loan. Can I make them explain what part the AI played?
+  App: Yes, you can ask the bank for a clear explanation of how the AI system contributed to the loan
+  decision, provided the system is a high-risk AI listed in Annex III and not excluded by point 2 of that
+  list. This right does not apply if Union or national law provides an exception or already gives you this
+  explanation elsewhere.
+  Articles shown: Article 86
+  Approved answer: Yes, in general. Credit scoring is on the high-risk list, and a person who is seriously and
+  badly affected by such a decision can ask for a clear explanation of the AI's role and the main reasons.
+  Law: Article 86(1) and Annex III, point 5(b)
+
+9. CORRECT
+  Question: We bought a high-risk AI system and use it every day. How long must we keep the activity history
+  it saves?
+  App: You must retain the automatically generated activity logs for at least six months, unless another Union
+  or national law sets a different period.
+  Articles shown: Article 26, Article 19
+  Approved answer: At least six months, if the records are under your control and no other law says something
+  different.
+  Law: Article 26(6)
+
+11. CORRECT
+  Question: Our office staff use AI tools for work. Do we have to teach them anything about AI?
+  App: Yes, you must take measures to support the AI literacy of your staff who use AI tools, tailoring the
+  support to their technical knowledge, experience, education and the context of use, but you are not required
+  to guarantee any specific level of literacy for any individual.
+  Articles shown: Article 4
+  Approved answer: Yes. You must take steps to support your staff's understanding of AI, but you don't have to
+  guarantee any set level of knowledge.
+  Law: Article 4(1)
+
+16. CORRECT
+  Question: Our college wants AI to catch students cheating in exams. Is that in the high-risk group?
+  App: Yes, AI systems used to monitor and detect cheating during exams are classified as high-risk AI
+  systems.
+  Articles shown: Annex III
+  Approved answer: Yes. AI that watches for banned behaviour by students during tests is on the high-risk
+  list.
+  Law: Annex III, point 3(d)
+
+22. CORRECT
+  Question: What's the phone number of the office in Ireland that handles complaints about AI?
+  App: I can't find this in the Act.
+  Articles shown: none
+  Approved answer: NOT IN THE ACT. It says people can complain to a market surveillance authority, but doesn't
+  name the Irish one or give contact details.
+  Law: Closest: Article 85
+
+24. CORRECT
+  Question: How old does a child have to be to use an AI chatbot?
+  App: I can't find this in the Act.
+  Articles shown: none
+  Approved answer: NOT IN THE ACT. It bans taking advantage of people because of their age, but sets no
+  minimum age.
+  Law: Closest: Article 5(1), point (b)
+
+26. CORRECT
+  Question: Could a city give everyone a points score for good behaviour, and then treat people badly
+  somewhere else because their score is low?
+  App: No, the Act prohibits giving people a social-score based on their behaviour and then treating them
+  unfavourably because of that low score.
+  Articles shown: Article 5
+  Approved answer: No. Using AI to score people on their behaviour is banned if the score leads to bad
+  treatment in an unrelated part of life, or to treatment that is unfair or too harsh for what they did.
+  Law: Article 5(1), point (c)
+
+30. CORRECT
+  Question: The city council wants AI to help decide who gets welfare payments. Does it have to look at how
+  this could affect people's rights first?
+  App: Yes. Because the city council is a public-law body, it must carry out a fundamental-rights impact
+  assessment before deploying a high-risk AI system for welfare decisions, unless the system falls under the
+  specific exemption listed in Annex III. The assessment must cover the description of the use, the categories
+  of people affected, the risks to their rights, and the planned human-oversight measures, and it must be
+  updated if any of these elements change.
+  Articles shown: Article 27
+  Approved answer: Yes. AI that checks who can get public benefits is on the high-risk list, so a public body
+  must assess the effect on fundamental rights before it first uses it. It must then send the results to the
+  market surveillance authority.
+  Law: Article 27(1) and (3), and Annex III, point 5(a)
+
+32. CORRECT
+  Question: Do the companies behind big AI models have to tell the public what material they trained them on?
+  App: Yes. Providers of general-purpose AI models must publish a sufficiently detailed summary of the
+  material used to train the model, following the template set by the AI Office.
+  Articles shown: Article 53
+  Approved answer: Yes. They must publish a detailed enough summary of the content used for training, using a
+  template from the AI Office.
+  Law: Article 53(1), point (d)
+
+40. CORRECT
+  Question: Our AI does one tiny sorting job in hiring, so we think it isn't high-risk. Do we have to write
+  that down or register it anywhere?
+  App: Yes. Even if you conclude the hiring-sorting AI is not high-risk, you must document that assessment
+  before you place it on the market or put it into service, and you must register the system (and yourself or
+  your authorised representative) in the EU database referred to in Article 71.
+  Articles shown: Article 6, Article 49
+  Approved answer: Yes, both. Before it goes on the market you must document why you think it isn't high-risk,
+  and register yourself and the system in the EU database.
+  Law: Article 6(4) and Article 49(2)
+
+44. CORRECT
+  Question: We're a shop that resells other companies' high-risk AI systems. What do we have to check before
+  we sell one?
+  App: You must verify that the AI system has the CE mark, is accompanied by the EU declaration of conformity
+  and the instructions for use, and that the provider and any importer have fulfilled their obligations under
+  the regulation. If you have reason to believe the system is not compliant, you must not make it available
+  until it is brought into conformity, and you must inform the provider or importer if it poses a risk.
+  Articles shown: Article 24
+  Approved answer: Check that it has the CE marking, a copy of the EU declaration of conformity and
+  instructions for use. Also check that the provider and importer have done their part, such as putting their
+  name and contact address on it.
+  Law: Article 24(1)
+
+47. CORRECT
+  Question: How much money can I claim if a wrong decision by an AI system harms me?
+  App: I can't find this in the Act.
+  Articles shown: none
+  Approved answer: NOT IN THE ACT. It sets fines for companies that break the rules, but no payment amounts
+  for people who are harmed.
+  Law: Closest: Article 99(1)

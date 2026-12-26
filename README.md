@@ -4,6 +4,8 @@ A student project that answers questions about the EU AI Act and shows the exact
 
 **Student project. Not legal advice.**
 
+**Final test: 13 of 15 hidden questions answered correctly** ([results](#results)).
+
 **Try it: [eu-ai-act-assistant.onrender.com](https://eu-ai-act-assistant.onrender.com)** (the free server sleeps, so the first visit can take about a minute)
 
 ![The live app answering a question about chatbots, with the text of Article 50 next to the answer](docs/answer.png)
@@ -32,13 +34,35 @@ The code, not the AI, turns the used pieces into article numbers. So the app can
 - **AI models:** `openai/gpt-oss-20b` picks the articles and `openai/gpt-oss-120b` writes the answer, both on Groq's free plan.
 - **App:** FastAPI and one HTML page, in Docker on Render's free plan. It uses about 300 MB of memory.
 
-## Results so far
+## Results
 
-There are 50 test questions in everyday words. They were written with an AI assistant, and I checked each one against the law. 15 of them are sealed in a hidden file and will be used once, at the end. The numbers below are from the other 35.
+There are 50 test questions in everyday words. They were written with an AI assistant, and I checked each one against the law. I used 35 of them to improve the app. The other 15 were sealed in a hidden file before I compared any search, and used only once, at the end.
+
+### Final test: 13 of 15 correct
+
+These are the 15 hidden questions, asked once on 26 December 2026. This is the fair score.
+
+| | Count |
+|---|---|
+| Correct answer, when the Act has one | 10 of 12 |
+| Correctly said "can't find" | 3 of 3 |
+| **All correct** | **13 of 15** |
+| Named every needed article | 8 of 12 |
+
+I marked these answers myself. An AI assistant then checked my marks, and I changed two of them from correct to wrong. You can read [every question, answer and mark](results/hidden_test.txt).
+
+The two mistakes:
+
+- Asked if AI that sorts CVs counts as risky, the app said it can't find this. But Annex III lists it as high-risk.
+- Asked when the strict rules start for hiring software, it gave no date. Article 113 says 2 December 2027.
+
+### The 35 open questions
+
+First I compared ways to search the law:
 
 ![Bar chart. Right paragraphs found out of 28: keyword 9, meaning 21, both 21, meaning with single lines 22, with chosen articles 25](docs/search-comparison.svg)
 
-Answers to the same 35 questions, before and after I improved the search and the instructions for the AI:
+Then I checked the answers, before and after I improved the search and the instructions for the AI:
 
 | | First run, 24 Dec 2026 | Second run, 25 Dec 2026 |
 |---|---|---|
@@ -51,14 +75,14 @@ Answers to the same 35 questions, before and after I improved the search and the
 
 The second run may look too good: I made the improvements after seeing the mistakes in these same questions. Two answers that were right in the first run were only partly right in the second.
 
-An AI assistant marked both runs against the answers I had approved. I will mark the 15 hidden ones myself. Details are in [`results/`](results).
+An AI assistant marked both runs against the answers I had approved. Details are in [`results/`](results).
 
 ## Known problems
 
-- **It can be wrong.** Asked if a boss may use software that reads stress in faces at work, it once missed the ban in Article 5 and said yes. That question is fixed: the likeliest article now gets more space, and the AI is told not to say "allowed" just because it sees no ban. Other questions can still go wrong.
+- **It can be wrong.** Asked if a boss may use software that reads stress in faces at work, it once missed the ban in Article 5 and said yes. That question is fixed: the likeliest article now gets more space, and the AI is told not to say "allowed" just because it sees no ban. Other questions can still go wrong, like the two in the final test. I haven't fixed those two, so the score above still describes this app.
 - Questions that need two articles, or a list in an annex, are the hardest.
 - It knows only the articles and annexes of the Act. It doesn't know the recitals, guidelines, court cases or national laws.
-- The search was tuned on the 35 open questions, so those numbers may be too good. The hidden test is the fair one.
+- The search was tuned on the 35 open questions, so those numbers may be too good. The final test is fair, but 15 questions is a small number.
 
 ## Limits on use
 
